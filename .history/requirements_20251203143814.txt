@@ -1,0 +1,7 @@
+transformers
+torch
+requests
+beautifulsoup4
+curl_cffi
+jieba
+matplotlib

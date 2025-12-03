@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Portfolio - Jerry's Works</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-robot me-2"></i>NLP Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sentiment">情緒分析</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#crawler">輿情爬蟲</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#keywords">關鍵字統計</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#trend">趨勢分析</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ai">AI 客訴分析</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center text-center text-white">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Natural Language Processing Portfolio</h1>
+            <p class="lead mb-4">整合 Transformers, Web Crawler, Data Visualization 與 LLM 的練習展示</p>
+            <a href="#sentiment" class="btn btn-primary btn-lg rounded-pill px-5">開始體驗</a>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        
+        <!-- 1. Sentiment Analysis -->
+        <section id="sentiment" class="py-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-heart me-2"></i>文字情緒判斷 (Transformers)</h3>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">使用 Hugging Face 的 BERT 模型進行單句情緒分類。</p>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input type="text" id="sentiment-input" class="form-control form-control-lg" placeholder="輸入一段文字 (例如: 今天天氣真好)">
+                        </div>
+                        <div class="col-md-4">
+                            <button onclick="analyzeSentiment()" class="btn btn-primary btn-lg w-100">分析</button>
+                        </div>
+                    </div>
+                    <div id="sentiment-result" class="mt-4 d-none">
+                        <div class="alert alert-info">
+                            <h4 class="alert-heading" id="sentiment-label"></h4>
+                            <p class="mb-0">信心指數: <span id="sentiment-score"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Crawler -->
+        <section id="crawler" class="py-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0"><i class="fas fa-spider me-2"></i>多源輿情爬蟲 (PTT/Dcard)</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" id="crawler-keyword" class="form-control" placeholder="輸入關鍵字 (例如: 台積電)">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="crawler-source" class="form-select">
+                                <option value="ptt">PTT 八卦版</option>
+                                <option value="dcard">Dcard</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button onclick="runCrawler()" class="btn btn-success w-100">開始爬取</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive mt-4">
+                        <table class="table table-hover table-bordered" id="crawler-table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>時間</th>
+                                    <th>熱度/推文</th>
+                                    <th>標題</th>
+                                    <th>連結</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Results here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Keyword Stats -->
+        <section id="keywords" class="py-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="mb-0"><i class="fas fa-chart-bar me-2"></i>熱門關鍵字統計 (Jieba)</h3>
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-3">
+                        <input type="text" id="keyword-input" class="form-control" placeholder="輸入主題 (例如: 棒球)">
+                        <button onclick="analyzeKeywords()" class="btn btn-warning">分析 Top 20</button>
+                    </div>
+                    <div class="chart-container" style="position: relative; height:400px; width:100%">
+                        <canvas id="keywordChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Trend Analysis -->
+        <section id="trend" class="py-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0"><i class="fas fa-chart-line me-2"></i>聲量與情緒趨勢 (Time Series)</h3>
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-3">
+                        <input type="text" id="trend-input" class="form-control" placeholder="輸入主題 (例如: 柯文哲)">
+                        <button onclick="analyzeTrend()" class="btn btn-danger">分析趨勢</button>
+                    </div>
+                    <div class="chart-container" style="position: relative; height:400px; width:100%">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. AI Analyzer -->
+        <section id="ai" class="py-5">
+            <div class="card shadow-sm border-info">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0"><i class="fas fa-brain me-2"></i>AI 客訴分析 (OpenAI LLM)</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">OpenAI API Key</label>
+                        <input type="password" id="ai-key" class="form-control" placeholder="sk-...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">客戶留言</label>
+                        <textarea id="ai-text" class="form-control" rows="3" placeholder="輸入一段抱怨或留言..."></textarea>
+                    </div>
+                    <button onclick="analyzeAI()" class="btn btn-info text-white w-100">AI 智能分析</button>
+                    
+                    <div id="ai-result" class="mt-4 d-none">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title" id="ai-sentiment"></h5>
+                                <p class="card-text" id="ai-summary"></p>
+                                <div id="ai-tags"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Jerry Tsai. All Rights Reserved.</p>
+            <small>Powered by Flask, Transformers, & OpenAI</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
